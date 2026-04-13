@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>WebGIS Winangung II</title>
+
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b1d3a;
+    color: #fff;
+}
+
+.header {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 2px solid gold;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 22px;
+    color: gold;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 80px);
+}
+
+.info {
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-bottom: 1px solid gold;
+}
+
+.info h2 {
+    margin: 0;
+    color: gold;
+    font-size: 16px;
+}
+
+.info p {
+    margin: 5px 0;
+    font-size: 13px;
+}
+
+/* IDENTITAS (SUDAH TIDAK NUTUP MAP) */
+.identity-inline {
+    margin-top: 8px;
+    padding: 6px 10px;
+    border: 1px solid gold;
+    border-radius: 6px;
+    font-size: 12px;
+    display: inline-block;
+    color: gold;
+}
+
+#map {
+    flex: 1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>WILAYAH WINANGUN II</h1>
+</div>
+
+<div class="container">
+
+    <div class="info">
+        <h2>Informasi Wilayah</h2>
+        <p>
+            Wilayah <b>Winangun II</b> merupakan salah satu kelurahan di kecamatan Malalayang. Bertempat strategis di puncak kota Manado.
+        </p>
+
+        <!-- IDENTITAS -->
+        <div class="identity-inline">
+            <strong>JOSHUA PESOTH</strong> |
+            241011060004 |
+            A - Sistem Informasi
+        </div>
+    </div>
+
+    <div id="map"></div>
+
+</div>
+
+<script src="js/leaflet.js"></script>
+<script src="js/L.Control.Layers.Tree.min.js"></script>
+<script src="js/leaflet-hash.js"></script>
+<script src="js/Autolinker.min.js"></script>
+<script src="data/WINANGUNDUA_1.js"></script>
+
+<script>
+var map = L.map('map', {
+    zoomControl: true,
+    maxZoom: 28,
+    minZoom: 1
+}).fitBounds([[1.4356,124.8201],[1.4620,124.8604]]);
+
+var satellite = L.tileLayer(
+    'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}'
+).addTo(map);
+
+function style_WINANGUNDUA() {
+    return {
+        color: "#d4af37",
+        weight: 2,
+        fillColor: "#c5a96b",
+        fillOpacity: 0.6
+    };
+}
+
+function popupContent(feature, layer) {
+    let p = feature.properties;
+    layer.bindPopup(`
+        <b>${p.NAMOBJ || '-'}</b><br>
+        Kecamatan: ${p.WADMKC || '-'}<br>
+        Kelurahan: ${p.WADMKD || '-'}
+    `);
+}
+
+L.geoJson(json_WINANGUNDUA_1, {
+    style: style_WINANGUNDUA,
+    onEachFeature: popupContent
+}).addTo(map);
+
+</script>
+
+</body>
+</html>
